@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private student profile and preferences stored under users/{uid}/private/profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "preferredLanguage": { "type": "string", "minLength": 2, "maxLength": 12 },
+        "preferredLevel": { "type": "string", "maxLength": 40 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "preferredLanguage", "preferredLevel", "bio", "createdAt", "updatedAt"]
+    },
+    "SavedProject": {
+      "title": "SavedProject",
+      "description": "Student saved AI notes, essays, math solutions, quizzes, flashcards, prompts, and storyboards.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["note", "essay", "summary", "quiz", "flashcards", "grammar", "research", "planner", "math", "translation", "image_prompt", "video_script", "voiceover"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 20000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "title", "content", "createdAt", "updatedAt"]
+    },
+    "ReadingProgress": {
+      "title": "ReadingProgress",
+      "description": "Student bookmark and chapter progress for a library book.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookmarked": { "type": "boolean" },
+        "chapterIndex": { "type": "integer" },
+        "percent": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "bookId", "bookmarked", "chapterIndex", "percent", "updatedAt"]
+    },
+    "UsageEntry": {
+      "title": "UsageEntry",
+      "description": "Per-student AI tool usage log synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tool": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "cost": { "type": "integer" },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "tool", "cost", "model", "createdAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Public safe student community discussion post without PII.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 4, "maxLength": 140 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "likeCount": { "type": "integer" },
+        "replyCount": { "type": "integer" },
+        "hidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "category", "title", "content", "likeCount", "replyCount", "hidden", "createdAt", "updatedAt"]
+    },
+    "CommunityReply": {
+      "title": "CommunityReply",
+      "description": "Student reply under a community discussion post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "content", "createdAt"]
+    },
+    "CommunityReport": {
+      "title": "CommunityReport",
+      "description": "Moderation report for a community post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "reporterId", "reason", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}/private/profile": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "PII-isolated private profile accessible only to the student owner or admin."
+    },
+    "/users/{uid}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/SavedProject" },
+      "description": "Private saved study outputs for each authenticated student."
+    },
+    "/users/{uid}/reading/{bookId}": {
+      "schema": { "$ref": "#/entities/ReadingProgress" },
+      "description": "Private bookmarks and chapter reading progress per book."
+    },
+    "/users/{uid}/usage/{logId}": {
+      "schema": { "$ref": "#/entities/UsageEntry" },
+      "description": "Per-student AI usage log records."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Moderated student discussion posts (no PII)."
+    },
+    "/communityPosts/{postId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/CommunityReply" },
+      "description": "Replies under each community post."
+    },
+    "/communityPosts/{postId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CommunityReport" },
+      "description": "Moderation flags submitted by verified students."
+    }
+  }
+}

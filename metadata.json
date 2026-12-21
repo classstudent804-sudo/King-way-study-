@@ -1,0 +1,6 @@
+{
+  "name": "KING WAY STUDY",
+  "description": "One Platform, Endless Possibilities, A Brighter Future. A multilingual educational AI platform powered by Google Gemini API with free daily credits, study tools, math helper, voice studio, digital library, and student community.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
